@@ -113,7 +113,51 @@ Done when:
 
 **Render:** 2 Nov 2026, 20:25. Ivan: "I'm ready to fast track it 1.2, render" (straight from the plan, no preview).
 **Render (widened):** 4 Nov 2026, 16:35. Ivan: "fold this the kit 1.2 add to the inspector menu a way to hide guides, also arrange the menu just how adobo illustrator would have it. use tabs if necessary to reduce clutter. render". Adds items 8 to 12 below. The layout details in them are Claude's defaults, set at this Render; Ivan can change any of them before Build.
+**Render (new scope):** 21 Dec 2026, 22:01. Ivan: "okay add all to that render 1-6", after seeing the proposal of 21 Dec (parts N1 to N8 below) and the list of what November's 1.2 held (parts 1 to 6 of that list). Replaces the scope of the two stamps above with **"Kit 1.2: the approved scope (21 Dec 2026)"**, below. The older scope text after it stays as the detail for the rulers, guides and tabs.
 **Build:** awaiting Ivan's instruction.
+
+### Kit 1.2: the approved scope (21 Dec 2026)
+
+One version, in a fresh chat. Prototypes are now whole apps with dozens of pages, and the kit was made for one screen at a time.
+
+**From the 21 December proposal.** N1 to N6 work in the [preview](https://claude.ai/artifact/XEbzohP56TdeNz6deZVKmg); its patch, tools and test notes are in Ivan's project files, `prototypes/kit-1-2-preview/` (a starting point, not finished code).
+
+- **N1 · Fast rulers.** 1.1.0 rebuilds both rulers on every pointer move and scroll, even with Inspect off. The scale is drawn once per size; only the markers change, and with Inspect off nothing follows the pointer.
+- **N2 · Changes stay on their page.** In 1.1.0 an unnamed part is remembered by its position alone, so a change made on one page can land on another. Every change carries its page's ID; notes and Copy changes name the page. Must also hold for copies (Option-drag), versions, onion skin, groups and changes saved by 1.1.
+- **N3 · Pages.** Start options `pages` and `page`: a searchable list by name, ID or group, back and forward, keys [ and ].
+- **N4 · Flip** between the last two choices of a control: a button in the panel, F on a computer, a third button on a phone.
+- **N5 · Tune.** Start option `tune`: a prototype's own sliders, each with a dot at its default, Copy values and Reset.
+- **N6 · Quiet start.** Inspect starts off (the last choice is remembered), Look follows the device, and the phone buttons sit in the strip at the top. This replaces "on by default".
+- **N7 · Every page in one picture.** `tools/sheet.py`: a contact sheet of every page, plus a list of anything that looks wrong.
+- **N8 · A short guide for Claude** (`CLAUDE.md`): use the kit's pages, flip, tune and parts link, look at the contact sheet, and run the check before sharing.
+
+**From November's plan** (Ivan's project notes, `claude/prototype_kit_1_2_blueprint.md`, sections A to E, all of it).
+
+- **1 · Rulers and guides that follow scrolling** (section A; items 1 to 7 below).
+- **2 · Hide guides** (section B; item 8 below), with the small Guides toggle beside undo and redo.
+- **3 · The inspector in tabs,** Properties, Layers and Changes (section C; items 9 to 12 below). Where the two differ, the blueprint wins.
+- **4 · Transform sliders** for position, size and corners, with typed boxes and a dot at each default (blueprint item 12).
+- **5 · Layers** that fold, and drag to reorder within their own level only; never merging (blueprint item 14).
+- **6 · The parts kit link** (section D, blueprint items 16 to 22). Ivan singled this one out: "specially n6".
+
+**Agreed** (defaults taken at this Render; Ivan can change any before Build)
+- The parts kit copy used by the checks is the newest release at Build (1.5.0 today), not the 1.1.0 the blueprint names.
+- N5's Tune sliders and 4's Transform sliders share one slider, so the dots, snapping and reset feel the same.
+- N1 comes first, and the scrolling rulers (1) are built on it, so following a scroll moves the scale rather than redrawing it.
+- Build order: N1 and N2; then 1 and 2; then 3, 4 and 5; then 6; then N3 to N6; then N7, N8, checks and release. If the chat runs long, the Build stops at the end of a stage with its checks passing and says so.
+- `SHARED.md`'s text goes to `atlas-kit` and `parts-kit` too, as documentation-only commits (blueprint item 23).
+
+**Not in scope:** the Parts tab (kit 1.3); any app change; the parts gallery's demo moving onto 1.2 (a parts kit release); guides on the page's store; dragging Layers on a phone.
+
+**Done when**
+- Everything in the older "Done when" list below holds.
+- With Inspect off, moving the pointer adds nothing to the page. With Inspect on, the scale isn't redrawn.
+- A change made on one page never shows on another, including after a reload.
+- A prototype with many pages can be searched, stepped through, flipped, tuned and pictured with no code of its own beyond the start options.
+- A prototype built from kit parts follows Look, Motion and Reduce transparency with `parts: true` alone, and Copy changes uses the kit's names.
+- `tools/check.py` covers all of it and passes on the demo, the starter, the rebuilt rate history, the plain page and a parts page, on a computer, a phone and an iPad.
+
+### Older scope text (2 and 4 Nov 2026)
 
 Makes the rulers, guides and inspector follow scrolling, so positions read right on long, scrolling screens. Today both rulers measure the screen (0 is always its top), guides are pinned to the screen, and a part far down a list reads its on-screen position. Moves and size changes are stored as differences, so Copy changes is not affected.
 
