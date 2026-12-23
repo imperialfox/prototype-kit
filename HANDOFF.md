@@ -225,6 +225,11 @@ Done when:
 - WebKitGTK (the same engine family as Safari, on Linux), 18 checks passing: dragging the frame from iPhone to iPad, picking and moving a part, notes and Inspect kept after a reload, a guide from the ruler, the tabs, the page keys, and the demo, pages and redesign opening with no errors. Not real Safari, and no touch.
 - **Not checked: the rebuilt rate history,** though "Done when" asks for it. It only exists as a published page, which couldn't be brought into the workspace. The redesign stood in for it. It still runs on its own copy of kit 1.0, so nothing about it changes.
 
+- Demo republished on 1.2.0 ([Prototype kit demo](https://claude.ai/artifact/WTiCAEY7mAMmD9QgEKWtby), version 1797987446-0433), store kept.
+- Atlas kit's tests with this kit beside it: everything that uses a prototype passes. One of its own phone swipe tests stops in this browser, and does the same without these changes.
+
+**Receipt:** Prototype kit 1.2 · guess Heavy · the session's usage couldn't be read here, so there are no real numbers · 1 full test run.
+
 **For your iPhone** (the first three were asked before and not reported yet)
 - Write a note on a part: the keyboard stays clear of the note box.
 - Touch and hold a picked part, then move it: it feels right, and a quick drag still scrolls.
