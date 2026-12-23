@@ -114,6 +114,7 @@ Done when:
 **Render:** 2 Nov 2026, 20:25. Ivan: "I'm ready to fast track it 1.2, render" (straight from the plan, no preview).
 **Render (widened):** 4 Nov 2026, 16:35. Ivan: "fold this the kit 1.2 add to the inspector menu a way to hide guides, also arrange the menu just how adobo illustrator would have it. use tabs if necessary to reduce clutter. render". Adds items 8 to 12 below. The layout details in them are Claude's defaults, set at this Render; Ivan can change any of them before Build.
 **Render (new scope):** 21 Dec 2026, 22:01. Ivan: "okay add all to that render 1-6", after seeing the proposal of 21 Dec (parts N1 to N8 below) and the list of what November's 1.2 held (parts 1 to 6 of that list). Replaces the scope of the two stamps above with **"Kit 1.2: the approved scope (21 Dec 2026)"**, below. The older scope text after it stays as the detail for the rulers, guides and tabs.
+**Render (widened):** 23 Dec 2026, 00:31. Ivan: "looks good, lets render that", after trying the new interface preview (Mac, then iPhone), then "fold it in as one". Adds N9 to N12 below: the draggable frame and the kit's new interface. All of 1.2 is one version and one Build.
 **Build:** awaiting Ivan's instruction.
 
 ### Kit 1.2: the approved scope (21 Dec 2026)
@@ -131,6 +132,13 @@ One version, in a fresh chat. Prototypes are now whole apps with dozens of pages
 - **N7 · Every page in one picture.** `tools/sheet.py`: a contact sheet of every page, plus a list of anything that looks wrong.
 - **N8 · A short guide for Claude** (`CLAUDE.md`): use the kit's pages, flip, tune and parts link, look at the contact sheet, and run the check before sharing.
 
+**From the new interface (Render of 23 December).** Works in the [interface preview](https://claude.ai/artifact/6CRzMT2h2QJc2QxSrSJnYg); its files and README are in Ivan's project files, `prototypes/kit-1-2-ui/`. That `kit.js` and `kit.css` already hold N1 to N6 and November's 1 to 5 as previews too, so they are the starting point for the Build. Where N10 to N12 differ from anything else here (the launcher, the panel, the order of Properties, phone buttons in the strip at the top), they win.
+
+- **N9 · A frame you can drag.** Pull any edge of the device to go smoothly from iPhone to iPad to Mac and back; the edge stays under the pointer.
+- **N10 · The computer layout** (900 pt and wider). A bar along the top: page name with back and forward, device, light or dark, flip, a View menu, Just the prototype, Inspect. A page list always open on the left with search (⌘K), and under it the prototype's own states, Tune and the parts kit link. The device sits in the middle and doesn't move when Inspect opens, unless it needs the room. Keys: `\` for just the prototype, P for the page list, N for a note.
+- **N11 · The inspector.** The three tabs stay. Properties shows a plain name, then the note, then folding sections: Position and size (the sliders, open), Checks (open, with a count), Spacing, Arrange. A picked part keeps its real colours; the spacing tint shows only while ⌥ is held or Spacing is pointed at. Layers have icons and plain names, and light up on the screen when pointed at. Changes is a list; clicking one goes to it. The contrast check reads gradients and every piece of text in the part, and says when it can't tell. A note is kept however its box is left.
+- **N12 · The phone layout** (everything narrower). One round button that drags to either side and tucks into the edge. Controls in a sheet from the bottom, with Pages and Controls. Inspect as a small card that pulls up; the page slides so the picked part isn't covered, and the note box goes to the top while typing. A finger drag always scrolls; touch and hold moves or resizes a picked part. Rulers are off until asked for. Just the prototype hides the button; a two-finger tap brings it back.
+
 **From November's plan** (Ivan's project notes, `claude/prototype_kit_1_2_blueprint.md`, sections A to E, all of it).
 
 - **1 · Rulers and guides that follow scrolling** (section A; items 1 to 7 below).
@@ -145,6 +153,7 @@ One version, in a fresh chat. Prototypes are now whole apps with dozens of pages
 - N5's Tune sliders and 4's Transform sliders share one slider, so the dots, snapping and reset feel the same.
 - N1 comes first, and the scrolling rulers (1) are built on it, so following a scroll moves the scale rather than redrawing it.
 - Build order: N1 and N2; then 1 and 2; then 3, 4 and 5; then 6; then N3 to N6; then N7, N8, checks and release. If the chat runs long, the Build stops at the end of a stage with its checks passing and says so.
+- N9 to N12 (23 Dec): start from the interface preview and build N10 to N12 straight after N1 and N2, so the later parts go into the new layout once. Copy changes keeps its wording: plain names are for the screen only.
 - `SHARED.md`'s text goes to `atlas-kit` and `parts-kit` too, as documentation-only commits (blueprint item 23).
 
 **Not in scope:** the Parts tab (kit 1.3); any app change; the parts gallery's demo moving onto 1.2 (a parts kit release); guides on the page's store; dragging Layers on a phone.
@@ -155,6 +164,11 @@ One version, in a fresh chat. Prototypes are now whole apps with dozens of pages
 - A change made on one page never shows on another, including after a reload.
 - A prototype with many pages can be searched, stepped through, flipped, tuned and pictured with no code of its own beyond the start options.
 - A prototype built from kit parts follows Look, Motion and Reduce transparency with `parts: true` alone, and Copy changes uses the kit's names.
+- Dragging the frame's edge reaches all three devices and the edge follows the pointer.
+- The frame doesn't move when Inspect opens on an iPhone-sized prototype.
+- White text on a gradient gets its true contrast.
+- By touch, a quick drag over a picked part scrolls and changes nothing; a held one moves it.
+- Ivan's iPhone check: the keyboard stays clear of the note box, touch and hold feels right, and swiping the controls shut doesn't clash with the Claude app. Not reported yet at Render.
 - `tools/check.py` covers all of it and passes on the demo, the starter, the rebuilt rate history, the plain page and a parts page, on a computer, a phone and an iPad.
 
 ### Older scope text (2 and 4 Nov 2026)
