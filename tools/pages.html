@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Many pages · kit check</title>
+<!-- A made-up app with many pages, drawn one at a time into the same element, as whole-app prototypes do.
+     tools/check.py uses it for the page list, changes staying on their page, flip and Tune. The parts have no names of their own
+     on purpose: position is all the kit has to go on, and every page has the same ones. -->
+<link rel="stylesheet" href="../kit.css">
+<style>
+  #app{background:var(--bg);color:var(--fg);--title:34px}
+  .page{position:absolute;inset:0;overflow-y:auto;padding:58px 16px 120px;box-sizing:border-box}
+  .page h1{font-size:var(--title);margin:0 0 12px}
+  .page p{font-size:17px;margin:0 0 16px;color:var(--fg2)}
+  .page button,.tabs button{min-height:50px;border:0;border-radius:14px;font-size:17px;background:var(--surface);color:var(--fg)}
+  .page button{display:block;width:100%;margin:0 0 10px;text-align:left;padding:0 16px}
+  .hero{height:120px;border-radius:20px;margin:0 0 16px;padding:16px;box-sizing:border-box;color:#fff;font-size:17px;font-weight:600;background:linear-gradient(160deg,#8f1d14,#5c100a)}
+  .faint{height:44px;margin:0 0 16px;padding:0 16px;font-size:13px;line-height:44px;border-radius:12px;color:#fff;background:linear-gradient(#ffd9a0,#ffe7c2)}
+  .tabs{position:absolute;left:0;right:0;bottom:0;display:flex;padding:8px 16px 26px;gap:8px;background:var(--bg)}
+  .tabs button{flex:1}
+</style>
+</head>
+<body>
+<div id="app"><div id="host"></div><nav class="tabs"><button type="button" id="t1">Trips</button><button type="button" id="t2">Lists</button></nav></div>
+<script src="../kit.js"></script>
+<script>
+(() => {
+  const NAMES = { Trips: ['All trips', 'One trip', 'Packing', 'Route', 'Costs', 'Photos'], Lists: ['All lists', 'One list', 'Shared', 'Finished'], Settings: ['Settings', 'Account', 'Reminders', 'About'] };
+  const list = Object.entries(NAMES).flatMap(([g, names]) => names.map(n => [g, n])), ids = list.map((x, i) => 'TR-' + String(i + 1).padStart(3, '0'));
+  let at = 0, full = 0;
+  const open = i => { at = i;
+    host.innerHTML = `<section class="page"><h1>${list[i][1]}</h1><p>${list[i][0]}, page ${i + 1}</p><div class="hero" id="hero">Rome in the spring</div><div class="faint" id="faint">Faint words</div>` +
+      (full ? 'One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve' : 'One Two Three').split(' ').map(x => `<button type="button">${x}</button>`).join('') + '</section>'; };
+  const host = document.getElementById('host');
+  document.getElementById('t1').onclick = () => open(0); document.getElementById('t2').onclick = () => open(6); open(0);
+  Kit.start({ root: '#app', id: 'many-pages-check', mac: true, inspect: null,
+    pages: Object.entries(NAMES).map(([g]) => ({ name: g, pages: list.map((x, i) => ({ g: x[0], id: ids[i], name: x[1], open: () => open(i) })).filter(p => p.g === g) })),
+    page: () => ids[at],
+    tune: [{ name: 'Title size', var: '--title', min: 24, max: 44, value: 34, unit: 'px' }],
+    controls: [{ name: 'Rows', options: ['Few', 'Many'], onChange: i => { full = i; open(at); } }] });
+})();
+</script>
+</body>
+</html>

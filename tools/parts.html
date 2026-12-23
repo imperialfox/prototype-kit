@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parts page · kit check</title>
+<!-- A made-up page built from the parts kit, with no code joining the two kits but parts: true.
+     tools/check.py uses it, with the unmodified parts kit in tools/vendor/parts-kit/. -->
+<link rel="stylesheet" href="vendor/parts-kit/parts-kit.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  #app{background:var(--bg);color:var(--fg)}
+  .page{position:absolute;inset:0;overflow-y:auto;padding:58px 16px 140px;box-sizing:border-box}
+  .odd{height:60px;margin:16px 0;border-radius:17px;background:var(--surface);display:grid;place-items:center;font-size:17px}
+  .even{height:60px;margin:16px 0;border-radius:var(--r-card);background:var(--surface);display:grid;place-items:center;font-size:17px}
+  .line{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-size:17px}
+  #app .pk-dock{position:absolute;left:16px;right:16px;bottom:21px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="page pk-scroll" data-name="Page">
+    <h1 class="pk-large-title" data-name="Title">Plain parts</h1>
+    <button class="pk-btn pk-circle pk-glass pk-press" data-name="Glass button" aria-label="Add">+</button>
+    <div class="line"><span>Reminders</span><button class="pk-switch on" role="switch" aria-checked="true" aria-label="Reminders" data-name="Reminders switch"><span class="pk-switch-knob"></span></button></div>
+    <div class="pk-seg" data-name="Picker"><span class="pk-seg-ind"></span><button class="on">Day</button><button>Week</button><button>Month</button></div>
+    <div class="even" data-name="Kit corner">On a kit corner</div>
+    <div class="odd" data-name="Odd corner">Off the kit's corners</div>
+    <div class="odd" data-name="Slow part" style="--dur-rise:600ms">Its own timing</div>
+  </div>
+  <div class="pk-dock" data-name="Dock"><div class="pk-tabbar pk-glass" role="tablist" data-name="Tab bar"><span class="pk-tab-ind"></span><button class="pk-tab on" role="tab">Home</button><button class="pk-tab" role="tab">Search</button><button class="pk-tab" role="tab">More</button></div></div>
+</div>
+<script src="vendor/parts-kit/parts-kit.js"></script>
+<script src="../kit.js"></script>
+<script>Kit.start({ root: '#app', id: 'parts-check', parts: true });</script>
+</body>
+</html>

@@ -115,7 +115,7 @@ Done when:
 **Render (widened):** 4 Nov 2026, 16:35. Ivan: "fold this the kit 1.2 add to the inspector menu a way to hide guides, also arrange the menu just how adobo illustrator would have it. use tabs if necessary to reduce clutter. render". Adds items 8 to 12 below. The layout details in them are Claude's defaults, set at this Render; Ivan can change any of them before Build.
 **Render (new scope):** 21 Dec 2026, 22:01. Ivan: "okay add all to that render 1-6", after seeing the proposal of 21 Dec (parts N1 to N8 below) and the list of what November's 1.2 held (parts 1 to 6 of that list). Replaces the scope of the two stamps above with **"Kit 1.2: the approved scope (21 Dec 2026)"**, below. The older scope text after it stays as the detail for the rulers, guides and tabs.
 **Render (widened):** 23 Dec 2026, 00:31. Ivan: "looks good, lets render that", after trying the new interface preview (Mac, then iPhone), then "fold it in as one". Adds N9 to N12 below: the draggable frame and the kit's new interface. All of 1.2 is one version and one Build.
-**Build:** awaiting Ivan's instruction.
+**Build:** 23 Dec 2026, 00:32 (Ivan: "build the kit"). Kit 1.2.0.
 
 ### Kit 1.2: the approved scope (21 Dec 2026)
 
@@ -207,3 +207,32 @@ Done when:
 - The inspector has Properties, Layers and Changes tabs, Properties follows Illustrator's order, and every control from 1.1 is still there.
 - `tools/check.py` passes on the demo, the starter, the rebuilt rate history and the plain page.
 
+## Debrief · kit 1.2 (23 Dec 2026)
+
+**How it was built**
+- Started from the interface preview (`prototypes/kit-1-2-ui/` in Ivan's project files), as agreed. The old panel, launcher and dock are gone; `Kit.setLauncher()` stays as a call that does nothing, so 1.1 prototypes still open.
+- **Pages:** every change carries its page's ID. A change saved by 1.1 has no page, so it goes to the first page opened that has a matching part. Copies only show on their own page. Notes keep the place they were last seen, so closing a page doesn't reopen a fixed note.
+- **Rulers:** the scale is drawn once and moved, not redrawn. It only lengthens, when a longer area than any before comes under the pointer.
+- **Parts kit link:** corners are read from the kit's values in force (`--r-*`), so an app that changes one gets its own value. `parts: true` without the kit in the page says so.
+- **Found and fixed while building:** on a phone, tapping another part while typing a note left the note box open and could carry the words to the next part; slider arrow keys would have stuck at the default dot.
+- `tools/check.py` is for any prototype; `tools/check_kit.py` holds the kit's own longer checks. The parts page uses an unchanged copy of Parts kit 1.5.0 in `tools/vendor/`.
+- `SHARED.md` now covers three kits; the same text went to `atlas-kit` and `parts-kit` as documentation-only commits.
+- Defaults used: all those under "Agreed".
+
+**Tests**
+- `tools/check_kit.py`, all passing: pages, scroll, layers, transform, touch, parts, look and bundle; then the demo, starter, plain, pages and parts pages on a computer, an iPad and a phone.
+- Ivan's 78-page redesign rebuilt on this kit in a scratch copy: `tools/check.py` passes on all three devices, and `tools/sheet.py` pictures all 78 pages.
+- WebKitGTK (the same engine family as Safari, on Linux), 18 checks passing: dragging the frame from iPhone to iPad, picking and moving a part, notes and Inspect kept after a reload, a guide from the ruler, the tabs, the page keys, and the demo, pages and redesign opening with no errors. Not real Safari, and no touch.
+- **Not checked: the rebuilt rate history,** though "Done when" asks for it. It only exists as a published page, which couldn't be brought into the workspace. The redesign stood in for it. It still runs on its own copy of kit 1.0, so nothing about it changes.
+
+**For your iPhone** (the first three were asked before and not reported yet)
+- Write a note on a part: the keyboard stays clear of the note box.
+- Touch and hold a picked part, then move it: it feels right, and a quick drag still scrolls.
+- Swipe the controls sheet shut inside the Claude app: it doesn't clash with the app's own swipes.
+- Drag the round button to the other side and let it tuck into the edge.
+- Just the prototype, then a two-finger tap to come back.
+
+**Left for later**
+- The Parts tab (kit 1.3), and the parts gallery's demo moving onto 1.2 (a parts kit release).
+- Guides on the page's store; dragging Layers on a phone.
+- The redesign prototype itself moving from the preview onto the released kit.

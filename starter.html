@@ -18,7 +18,7 @@
 </head>
 <body>
 <!-- The prototype's screens. Give each part a data-name in plain words ("Save button", "Total"),
-     so the inspector, the Outline and Copy changes can talk about it. -->
+     so the inspector, Layers and Copy changes can talk about it. -->
 <div id="app">
   <section class="page" data-name="Page">
     <h1 class="lt" data-name="Title">Title</h1>
@@ -41,6 +41,13 @@
     // The Atlas screenshot of the real screen, copied into this page, for the "Real app" overlay. A file per device, or one for iPhone.
     // real: { iphone: 'real/today-iphone.png' },
     // This prototype's own states, as short groups. The kit already has Device, Look, Motion and View.
+    // Several pages? List them, and say which one is showing. The kit adds the list, search, back and forward.
+    // pages: [ { name: 'Main', pages: [ { id: 'AB-001', name: 'Home', open: () => show('home') } ] } ],
+    // page: () => currentId,
+    // Sliders for values worth trying by eye. Each sets a CSS variable on the screen, or calls onChange(value).
+    // tune: [ { name: 'Title size', var: '--title', min: 24, max: 44, value: 34, unit: 'px' } ],
+    // Built with the Parts kit? Load its css and js before this script, then:
+    // parts: true,
     controls: [
       // { name: 'Signal', options: ['Online', 'Offline'], onChange: i => { /* redraw for state i */ } }
     ]

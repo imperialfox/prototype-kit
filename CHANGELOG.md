@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.2.0 · 23 Dec 2026
+
+*Made for whole apps: pages, a new Mac and iPhone interface, rulers that follow scrolling, and the parts kit link*
+
+**A new interface**
+- On a computer (900 points and wider): a bar along the top with the page's name, back and forward, device, light or dark, flip, a View menu, Just the prototype and Inspect. A page list on the left with search, and under it the prototype's own states, its sliders and the parts kit link.
+- On a phone, and anything narrower: one round button that drags to either side and tucks into the edge. Controls open in a sheet from the bottom. Inspect is a small card that pulls up; the page slides so the picked part isn't covered, and the note box moves to the top while you type.
+- By touch, a drag always scrolls; touch and hold moves or resizes the picked part.
+- Drag any edge of the device to go from iPhone to iPad to Mac and back. The device no longer jumps when Inspect opens, unless it needs the room.
+- Just the prototype (`\`) hides everything else. On a phone, a two-finger tap brings it back.
+- Quiet start: Inspect starts off and the last choice is remembered. Look follows the device.
+
+**Pages**
+- New start options `pages` and `page`: a list you can search by name, ID or group, with back, forward and the keys `[` and `]`.
+- A change stays on the page it was made on. Before, one made on an unnamed part could show up on another page. Changes saved by 1.1 go to the first page that has the part. Notes and Copy changes name the page.
+- Flip (F) goes back and forth between the last two choices of a control.
+- New start option `tune`: a prototype's own sliders, each with a dot at its default, Copy values and Reset.
+
+**The inspector**
+- Three tabs: Properties, Layers and Changes. Every control from 1.1 is still there.
+- Properties: the part's name and note, then Position and size as sliders with a box to type in and a dot at each default, then Checks with a count, Spacing and Arrange. The spacing tint shows only while ⌥ is held or Spacing is pointed at.
+- Layers fold, light up on the screen when pointed at, and drag to a new place inside their own group. They never merge.
+- Changes is a list; clicking one goes to it.
+- Contrast is read from gradients and from every piece of text in the part, and the check says so when it can't tell.
+- A note is kept however its box is left.
+
+**Rulers and guides**
+- The left and top rulers follow scrolling and show the place on the page. Fixed bars keep screen numbers, with their stretch shaded. Ruler: Auto, Screen or Page. Top shows both numbers.
+- Guides stick to what they're dropped on: scrolling content or a fixed bar. Hide them with the Guides button or ⌘;. Hidden guides are kept, and nothing snaps to them.
+- Fast: the scale is drawn once, not on every move of the pointer.
+
+**The parts kit link**
+- New start option `parts`: with the Parts kit in the page, its parts follow Look, Motion and Reduce transparency, corners snap to its values, and Copy changes uses its names. Its settings can be switched from the controls, with `partSettings` to choose which.
+
+**Tools**
+- `tools/sheet.py` (new): every page in one picture, with a list of anything that looks wrong.
+- `tools/check.py` checks any prototype on a computer, an iPad and a phone, side by side in about 20 seconds. `tools/check_kit.py` (new) checks the kit itself.
+- `tools/bundle.py` puts every local stylesheet and script in the one file, not only the kit's.
+- `CLAUDE.md` (new): a short guide for Claude when it makes a prototype.
+- `SHARED.md` now covers the Parts kit too, and note format v1 gains `order` and `moved`.
+- `Kit.setLauncher()` does nothing now that there is one kind of button; it is kept so older prototypes still open.
+
 ## 1.1.0 · 2 Nov 2026
 
 *Works with the Atlas kit: notes Claude can read, the real app beside the prototype, one shared format*
