@@ -257,3 +257,12 @@ Scope: the kit's own interface takes the neutral greys of an editing suite. Colo
 **Turned down** (24 Dec, 19:31, Ivan: "all i'd probably keep is the how the grey is used for the ui"): the rest of the DaVinci Resolve-style layout: page pictures, a timeline, workspaces, transport buttons and numbers that drag.
 
 **Done when:** the kit's checks pass, nothing inside the prototype changes, and the text is easy to read on every grey.
+
+## Debrief · kit 1.2.1 (24 Dec 2026)
+
+- One set of colours in `kit.css` replaces the light and dark pair, with a few new names (`--k-sel`, `--k-on`, `--k-btn`, `--k-hov`, `--k-edge`). `kit.js` changed only its version.
+- `SHARED.md` is untouched, so the other two kits need nothing.
+- **Tests:** `tools/check_kit.py` passes in full. Every label in the bar, page list, inspector and phone sheets measured at 4.5:1 or better. 32 pictures of the 78-page redesign, light and dark, match 1.2.0 inside the frame. Chrome on Linux only, not Safari.
+- The [demo](https://claude.ai/artifact/WTiCAEY7mAMmD9QgEKWtby) is on 1.2.1 (version 1798143008-3abf), store kept.
+- **Receipt:** Prototype kit 1.2.1 · guess Light · the session's usage couldn't be read here · 2 full test runs (the first run's result line was cut off, so it was run again).
+- **For your iPhone:** the grey controls sheet is easy to read outdoors.
