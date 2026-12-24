@@ -241,3 +241,19 @@ Done when:
 - The Parts tab (kit 1.3), and the parts gallery's demo moving onto 1.2 (a parts kit release).
 - Guides on the page's store; dragging Layers on a phone.
 - The redesign prototype itself moving from the preview onto the released kit.
+
+## Kit 1.2.1 · Greys
+
+**Render:** 24 Dec 2026, 20:05. Ivan: "render and build", after trying the [grey preview](https://claude.ai/artifact/S8sTvRzdsZwGx25dunz2SK).
+**Build:** 24 Dec 2026, 20:05 (same message). Kit 1.2.1.
+
+Scope: the kit's own interface takes the neutral greys of an editing suite. Colours only: layout, sizes, controls and keys stay as in 1.2.0.
+
+**Agreed**
+- Always grey, also when the device is in light mode. The prototype's own Look still follows the device.
+- Blue still marks what's picked.
+- On phones and iPads too.
+
+**Turned down** (24 Dec, 19:31, Ivan: "all i'd probably keep is the how the grey is used for the ui"): the rest of the DaVinci Resolve-style layout: page pictures, a timeline, workspaces, transport buttons and numbers that drag.
+
+**Done when:** the kit's checks pass, nothing inside the prototype changes, and the text is easy to read on every grey.
