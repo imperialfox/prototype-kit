@@ -1,8 +1,8 @@
 # Prototype kit
 
-![version](https://img.shields.io/badge/version-1.2.0-007aff)
+![version](https://img.shields.io/badge/version-1.2.1-007aff)
 
-**Current version:** 1.2.0 · 23 Dec 2026 · [changelog](CHANGELOG.md)
+**Current version:** 1.2.1 · 24 Dec 2026 · [changelog](CHANGELOG.md)
 
 *Prototyping, but with a bit more power and manual adjustment that's intuitive.*
 

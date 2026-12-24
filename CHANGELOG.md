@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1 · 24 Dec 2026
+
+*The kit's own interface in neutral grey*
+
+- The bar, page list, inspector, menus and phone sheets are always grey, whatever the device is set to. Blue still marks what's picked.
+- Colours only: the layout, controls and keys are the same, and nothing inside a prototype changes. Its own light and dark still follow the device.
+
 ## 1.2.0 · 23 Dec 2026
 
 *Made for whole apps: pages, a new Mac and iPhone interface, rulers that follow scrolling, and the parts kit link*

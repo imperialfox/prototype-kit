@@ -1,4 +1,4 @@
-/* Prototype kit 1.2.0 · MIT · https://github.com/imperialfox/prototype-kit
+/* Prototype kit 1.2.1 · MIT · https://github.com/imperialfox/prototype-kit
    Shared frame, controls, inspector and editing tools for clickable app prototypes, for any app.
    Prototype-only: nothing here is ever built into an app.
    Use: put the app in one element (e.g. <div id="app">), then call Kit.start({ app: 'Your app', root: '#app', controls: [...] }). */
@@ -13,7 +13,7 @@
   const STY = { 68: 'Big numeral', 56: 'Big numeral', 44: 'Big numeral', 34: 'Large title', 28: 'Title 1', 22: 'Title 2', 20: 'Title 3', 17: 'Body', 16: 'Callout', 15: 'Subhead', 13: 'Footnote', 12: 'Caption 1', 11: 'Caption 2' };
   const PINK = '#e0457b', BLUE = '#007aff', RED = '#ff3b30', NS = 'http://www.w3.org/2000/svg';
   const RO = 'This version is read-only. Use “Make this the draft” to change it.', LOCKED = 'Locked. Double-click it to unlock.';
-  const VERSION = '1.2.0';
+  const VERSION = '1.2.1';
   const AN = { l: 'Align left', c: 'Align centre', r: 'Align right', t: 'Align top', m: 'Align middle', b: 'Align bottom' };
 
   const S = {
